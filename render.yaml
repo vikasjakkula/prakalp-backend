@@ -1,0 +1,8 @@
+# Render Blueprint — build and start commands for prakalp-backend
+# If you created the service manually, set Start Command in Dashboard to the value below.
+services:
+  - type: web
+    name: prakalp-backend
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT app:app

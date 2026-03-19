@@ -4,11 +4,16 @@ Serves /predict for rain probability and irrigation advice.
 No API keys required — runs locally for expo/demo.
 CORS enabled so Next.js (localhost:3000) can fetch from this server.
 """
+import os
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 
 app = Flask(__name__)
-CORS(app, origins=["http://localhost:3000", "http://127.0.0.1:3000"])
+CORS(app, origins=[
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "https://prakalp2026.vercel.app"
+])
 
 
 def predict_rain_and_irrigation(temperature, humidity, pressure, uv_index, aqi):
@@ -90,4 +95,5 @@ def health():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port, debug=os.environ.get("FLASK_DEBUG", "false").lower() == "true")
